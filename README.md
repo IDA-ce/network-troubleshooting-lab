@@ -1,182 +1,106 @@
-# \# Network Troubleshooting Lab
+# Network Troubleshooting Lab
 
-# 
+**Practical networking experiments and troubleshooting exercises using Windows tools.**
 
-# A practical collection of network troubleshooting exercises performed on Windows using Command Prompt and PowerShell.
+A hands-on project focused on exploring network configurations, understanding connectivity, and investigating common networking issues.
 
-# 
+---
 
-# The project focuses on understanding network configurations, testing connectivity, and investigating common network issues through hands-on experiments.
+## About
 
-# 
+This repository contains practical networking exercises performed on Windows 11 using Command Prompt and PowerShell.
 
-# \## Project Overview
+Each lab documents a specific networking concept through commands, observations, test results, and technical analysis.
 
-# 
+## Labs
 
-# This repository documents practical networking exercises using built-in Windows networking tools.
+### 01. Network Interface Configuration
 
-# 
+Exploring network adapters and examining IP addressing, subnet masks, default gateways, and DNS settings.
 
-# Each exercise includes:
+[View Lab →](commands/ip-configuration.md)
 
-# \- Objective and commands used
+### 02. Network Connectivity Testing
 
-# \- Observations and test results
+Testing local and external network connectivity using ICMP and the `ping` command.
 
-# \- Technical analysis
+[View Lab →](commands/connectivity-test.md)
 
-# \- Conclusions based on actual testing
+### 03. Gateway Connectivity Troubleshooting
 
-# 
+Investigating gateway and DNS connectivity issues and examining the impact of a VPN connection on local network communication.
 
-# \## Labs
+[View Lab →](commands/gateway-troubleshooting.md)
 
-# 
+---
 
-# | # | Lab | Description |
+## Tools
 
-# |---|---|---|
+**Operating System**
+- Windows 11
 
-# | 01 | \[Network Interface Configuration](commands/ip-configuration.md) | Examining network adapters, IP addresses, gateways, and DNS settings. |
+**Command-Line Tools**
+- Command Prompt (CMD)
+- Windows PowerShell 5.1
 
-# | 02 | \[Network Connectivity Testing](commands/connectivity-test.md) | Testing local and external connectivity using ICMP and Ping. |
+**Networking Utilities**
+- IPConfig
+- Ping
+- NSLookup
+- ARP
+- Route
+- Test-NetConnection
+- Get-NetAdapter
+- Get-NetRoute
 
-# | 03 | \[Gateway Connectivity Troubleshooting](commands/gateway-troubleshooting.md) | Investigating gateway and DNS connectivity issues related to a VPN connection. |
+**Version Control**
+- Git
+- GitHub
 
-# 
+---
 
-# \## Tools \& Technologies
+## Topics Covered
 
-# 
+- IPv4 Addressing
+- Subnet Masks
+- Network Interfaces
+- Default Gateways
+- DNS Resolution
+- Routing Tables
+- ARP
+- ICMP
+- Network Troubleshooting
 
-# \- Windows 11
+---
 
-# \- Command Prompt (CMD)
+## Project Structure
 
-# \- Windows PowerShell 5.1
+```text
+network-troubleshooting-lab/
+│
+├── commands/
+│   ├── ip-configuration.md
+│   ├── connectivity-test.md
+│   └── gateway-troubleshooting.md
+│
+├── screenshots/
+│
+├── README.md
+├── LICENSE
+└── .gitignore
+```
 
-# \- Git
+---
 
-# \- GitHub
+## Project Status
 
-# 
+**In Progress**
 
-# \### Networking Commands
+More networking exercises and troubleshooting scenarios will be added as the project evolves.
 
-# 
+---
 
-# | Command | Purpose |
+## License
 
-# |---|---|
-
-# | `ipconfig` | Display IP configuration |
-
-# | `ping` | Test network connectivity |
-
-# | `tracert` | Trace the network path |
-
-# | `arp` | Examine the ARP table |
-
-# | `route` | Display the routing table |
-
-# | `nslookup` | Perform DNS queries |
-
-# | `Test-NetConnection` | Test network connectivity and TCP ports |
-
-# | `Get-NetAdapter` | Display network adapters |
-
-# | `Get-NetRoute` | Examine routing information |
-
-# 
-
-# \## Repository Structure
-
-# 
-
-# ```text
-
-# network-troubleshooting-lab/
-
-# │
-
-# ├── commands/
-
-# │   ├── ip-configuration.md
-
-# │   ├── connectivity-test.md
-
-# │   └── gateway-troubleshooting.md
-
-# │
-
-# ├── screenshots/
-
-# │
-
-# ├── README.md
-
-# ├── LICENSE
-
-# └── .gitignore
-
-# ```
-
-# 
-
-# \## Learning Objectives
-
-# 
-
-# Through these exercises, this project explores:
-
-# 
-
-# \- IPv4 addressing and subnet masks
-
-# \- Network interfaces and adapter configuration
-
-# \- Default gateways and routing tables
-
-# \- DNS and domain name resolution
-
-# \- ICMP and connectivity testing
-
-# \- ARP and MAC address resolution
-
-# \- Basic network troubleshooting
-
-# \- Windows networking utilities
-
-# 
-
-# \## Environment
-
-# 
-
-# The experiments in this repository were performed on a Windows system using built-in networking utilities.
-
-# 
-
-# Results may vary depending on network configuration, hardware, VPN settings, and internet service providers.
-
-# 
-
-# \## Project Status
-
-# 
-
-# \*\*In Progress\*\*
-
-# 
-
-# New exercises, troubleshooting scenarios, and technical documentation will be added as the project develops.
-
-# 
-
-# \## License
-
-# 
-
-# This project is licensed under the MIT License. See the \[LICENSE](LICENSE) file for details.
-
+This project is licensed under the MIT License.
+See [LICENSE](LICENSE) for details.
