@@ -44,6 +44,12 @@ Examining network paths, router hops, and response times using the Windows `trac
 
 [View Lab →](commands/traceroute-analysis.md)
 
+### 06. TCP Port Connectivity and Service Testing
+
+Testing TCP connections, examining listening ports, and identifying processes associated with network activity.
+
+[View Lab →](commands/port-connectivity.md)
+
 ---
 
 ## Tools
