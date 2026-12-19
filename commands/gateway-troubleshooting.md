@@ -1,182 +1,108 @@
-**# Gateway Connectivity Troubleshooting**
+# Gateway Connectivity Troubleshooting
 
+## Objective
 
+Investigate connectivity issues between a Windows system and its default gateway and determine whether a VPN connection affects local network communication.
 
-**## Objective**
+## Initial Problem
 
+The system was unable to communicate with its default gateway while a VPN connection was active.
 
+The following issues were observed:
 
-**Investigate connectivity issues between a Windows system and its default gateway, and identify whether a VPN connection affects local network communication.**
+- Ping requests returned `General failure`.
+- DNS queries to the local DNS server timed out.
+- DNS queries to a public DNS server timed out.
 
+## Diagnostic Commands
 
+### Network Configuration
 
-**## Initial Problem**
+```cmd
+ipconfig /all
+route print -4
+arp -a
+```
 
+### PowerShell Diagnostics
 
+```powershell
+Get-NetAdapter
+Get-NetIPConfiguration
+Get-NetIPInterface -AddressFamily IPv4
+Get-NetNeighbor -InterfaceAlias "Wi-Fi"
+Get-NetAdapterStatistics -Name "Wi-Fi"
+```
 
-**The system was unable to communicate with its default gateway while the VPN connection was active.**
+### Connectivity Tests
 
+```cmd
+ping 10.133.101.60
+```
 
+```powershell
+Test-NetConnection 10.133.101.60 -Port 53
+nslookup google.com 10.133.101.60
+nslookup google.com 8.8.8.8
+```
 
-**The following errors were observed:**
+## Initial Observations
 
+- Both the Wi-Fi and VPN interfaces were active.
+- The VPN interface had a lower interface metric than the Wi-Fi interface.
+- The gateway MAC address was resolved through ARP.
+- Gateway connectivity tests failed while the VPN was connected.
+- DNS queries to both local and public DNS servers timed out.
 
+## Troubleshooting Procedure
 
-**- Ping returned `General failure`.**
+The VPN connection was temporarily disconnected without changing the Wi-Fi configuration.
 
-**- DNS queries to the local DNS server timed out.**
+The same connectivity tests were performed again.
 
-**- DNS queries to a public DNS server timed out.**
+## Results After Disconnecting the VPN
 
+| Test | Result |
+|---|---|
+| Gateway Ping | Successful |
+| Local DNS Lookup | Successful |
+| Public DNS Lookup | Successful |
 
+The gateway responded to all four ICMP echo requests.
 
-**## Diagnostic Commands**
+| Metric | Result |
+|---|---:|
+| Minimum Latency | 3 ms |
+| Maximum Latency | 5 ms |
+| Average Latency | 3 ms |
+| Packet Loss | 0% |
 
+Both DNS servers successfully resolved the requested domain name.
 
+## Analysis
 
-**```powershell**
+- The ARP table contained a valid gateway MAC address before disconnecting the VPN.
+- Gateway Ping and DNS requests failed while the VPN was active.
+- After disconnecting the VPN, gateway communication and DNS resolution worked successfully.
+- The comparison suggests that the VPN connection was associated with the observed connectivity issues.
 
-**Get-NetAdapter**
+The exact VPN feature or routing mechanism responsible for the issue was not independently identified.
 
-**Get-NetIPConfiguration**
+## Conclusion
 
-**Get-NetRoute -AddressFamily IPv4 -DestinationPrefix "0.0.0.0/0"**
+The troubleshooting process identified the VPN connection as the likely cause of the observed local network connectivity and DNS issues.
 
-**Get-NetNeighbor -InterfaceAlias "Wi-Fi"**
+Disconnecting the VPN restored successful communication with the default gateway and DNS servers.
 
-**Get-NetIPInterface -AddressFamily IPv4**
+This exercise demonstrated the importance of examining network interfaces, routing tables, ARP entries, and DNS behavior when diagnosing network connectivity problems.
 
-**```**
+## Tools
 
-
-
-**Connectivity tests:**
-
-
-
-**```cmd**
-
-**ping <default-gateway>**
-
-**```**
-
-
-
-**```powershell**
-
-**Test-NetConnection <default-gateway> -Port 53**
-
-**nslookup google.com <local-dns-server>**
-
-**nslookup google.com 8.8.8.8**
-
-**```**
-
-
-
-**## Initial Observations**
-
-
-
-**- Both the Wi-Fi interface and VPN interface were active.**
-
-**- The VPN interface had a lower interface metric than the Wi-Fi interface.**
-
-**- The gateway MAC address was resolved through ARP.**
-
-**- Gateway connectivity tests failed while the VPN was connected.**
-
-**- DNS queries timed out during the initial tests.**
-
-
-
-**## Troubleshooting Procedure**
-
-
-
-**The VPN connection was temporarily disconnected without changing the Wi-Fi configuration.**
-
-
-
-**The same connectivity tests were performed again.**
-
-
-
-**## Results After Disconnecting the VPN**
-
-
-
-**| Test | Result |**
-
-**|---|---|**
-
-**| Gateway Ping | Successful |**
-
-**| Local DNS Lookup | Successful |**
-
-**| Public DNS Lookup | Successful |**
-
-
-
-**The gateway responded with an average latency of 3 ms and 0% packet loss.**
-
-
-
-**Both DNS servers successfully resolved the requested domain name.**
-
-
-
-**## Analysis**
-
-
-
-**The comparison between the two test conditions indicates that the VPN connection was strongly associated with the observed connectivity issues.**
-
-
-
-**After disconnecting the VPN, local gateway communication and DNS resolution worked successfully.**
-
-
-
-**The exact VPN feature or routing mechanism responsible for the issue was not independently identified.**
-
-
-
-**## Conclusion**
-
-
-
-**The investigation identified the VPN connection as the likely cause of the observed local network connectivity and DNS issues.**
-
-
-
-**Disconnecting the VPN restored successful communication with the default gateway and DNS servers.**
-
-
-
-**This troubleshooting exercise demonstrated the importance of examining network interfaces, routing information, ARP entries, and DNS behavior when diagnosing connectivity problems.**
-
-
-
-**## Tools**
-
-
-
-**- Windows Command Prompt**
-
-**- Windows PowerShell**
-
-**- Ping**
-
-**- ARP**
-
-**- NSLookup**
-
-**- Test-NetConnection**
-
-**- Get-NetRoute**
-
-**- Get-NetAdapter**
-
-
-
+- Windows Command Prompt
+- Windows PowerShell
+- Ping
+- ARP
+- NSLookup
+- Test-NetConnection
+- Get-NetRoute
+- Get-NetAdapter
