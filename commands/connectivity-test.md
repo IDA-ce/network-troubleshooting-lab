@@ -1,46 +1,47 @@
-# Network Interface Configuration
+# Network Connectivity Testing
 
 ## Objective
 
-Identify and examine network interface configurations on a Windows system using the `ipconfig /all` command.
+Test network connectivity between a Windows system and local or external destinations using the `ping` command.
 
-## Command Used
+## Commands Used
 
-`ipconfig /all`
+```cmd
+ping 127.0.0.1
+ping 8.8.8.8
+ping google.com
+```
 
-## Key Parameters
+## Test Results
 
-| Parameter | Description |
-|---|---|
-| IPv4 Address | Identifies a device on an IPv4 network. |
-| Subnet Mask | Defines the network and host portions of an IPv4 address. |
-| Default Gateway | Provides a route to networks outside the local network. |
-| DNS Server | Resolves domain names into IP addresses. |
-| Physical Address | Represents the MAC address of a network interface. |
-| DHCP Enabled | Indicates whether network settings are assigned automatically. |
+| Test | Destination | Average Latency | Packet Loss |
+|---|---|---:|---:|
+| Loopback | 127.0.0.1 | 0 ms | 0% |
+| External IP | 8.8.8.8 | 263 ms | 0% |
+| Domain Name | google.com | 292 ms | 0% |
 
 ## Observations
 
-- The Wi-Fi adapter was connected and had an IPv4 configuration.
-- DHCP was enabled on the Wi-Fi interface.
-- The subnet mask was `255.255.255.0` (/24).
-- The default gateway, DHCP server, and DNS server used the same address.
-- The Ethernet adapter was disconnected.
+- The loopback address responded successfully.
+- The external IP address responded to all four ICMP echo requests.
+- The domain name was successfully resolved to an IPv4 address.
+- All three tests completed without packet loss.
+- External destinations showed higher response times than the local loopback interface.
 
 ## Analysis
 
-- The Wi-Fi interface was using automatic IP configuration through DHCP.
-- A `/24` subnet mask indicates that the first 24 bits represent the network prefix.
-- The default gateway provides connectivity to destinations outside the local network.
-- The DNS server is responsible for resolving domain names into IP addresses.
+- The successful loopback test indicates that the local TCP/IP stack was responding.
+- The successful external IP test confirms connectivity to an external destination.
+- The successful domain test demonstrates successful name resolution and ICMP communication.
+- The measured external latency was relatively high during testing.
 
 ## Conclusion
 
-The system had an active wireless network connection with DHCP-based IP configuration.
+All three connectivity tests were successful.
 
-The `ipconfig /all` command provided useful information about network interfaces, IP addressing, subnet configuration, DHCP, and DNS settings.
+The results demonstrated local TCP/IP functionality, external IP connectivity, and successful domain name resolution during the tests.
 
 ## Tools
 
 - Windows Command Prompt
-- IPConfig
+- Ping
