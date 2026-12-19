@@ -32,6 +32,12 @@ Investigating gateway and DNS connectivity issues and examining the impact of a 
 
 [View Lab →](commands/gateway-troubleshooting.md)
 
+### 04. DNS Lookup and Name Resolution
+
+Exploring DNS resolution, comparing DNS servers, and investigating the Windows DNS Client Cache.
+
+[View Lab →](commands/dns-lookup.md)
+
 ---
 
 ## Tools
