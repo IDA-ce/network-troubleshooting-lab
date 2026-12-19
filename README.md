@@ -38,6 +38,12 @@ Exploring DNS resolution, comparing DNS servers, and investigating the Windows D
 
 [View Lab →](commands/dns-lookup.md)
 
+### 05. Traceroute and Network Path Analysis
+
+Examining network paths, router hops, and response times using the Windows `tracert` command.
+
+[View Lab →](commands/traceroute-analysis.md)
+
 ---
 
 ## Tools
