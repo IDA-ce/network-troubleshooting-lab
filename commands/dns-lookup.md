@@ -59,5 +59,6 @@ The DNS Client Cache was inspected, successfully cleared, and subsequently popul
 - Windows Command Prompt
 - NSLookup
 - Ping
+- Get-Service
 - Get-DnsClientCache
 - IPConfig
