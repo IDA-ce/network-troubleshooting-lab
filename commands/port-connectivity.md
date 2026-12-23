@@ -1,4 +1,3 @@
-
 # TCP Port Connectivity and Service Testing
 
 ## Objective
