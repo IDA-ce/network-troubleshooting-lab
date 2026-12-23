@@ -17,12 +17,13 @@ Examine the network path between a Windows system and an external destination us
 ## Observations
 
 - The destination was successfully reached after 13 hops.
-- The first hop was the local default gateway.
+- The first hop represented the local default gateway.
 - Several intermediate hops used private IPv4 addresses.
 - Two intermediate hops (2 and 9) did not respond within the timeout period.
 - Subsequent hops continued responding after both timeouts.
 - The final destination responded successfully.
 - The average round-trip time to the destination was approximately 80 ms.
+- Intermediate router addresses have been anonymized to protect network information.
 
 ## Test Results
 
@@ -30,21 +31,21 @@ The following table summarizes the three RTT measurements recorded for each hop.
 
 Average values are rounded to the nearest whole millisecond.
 
-| Hop | IP Address | RTT 1 | RTT 2 | RTT 3 | Average RTT |
+| Hop | IP Address / Description | RTT 1 | RTT 2 | RTT 3 | Average RTT |
 |---:|---|---:|---:|---:|---:|
-| 1 | 10.133.101.60 | 5 ms | 1 ms | 2 ms | 3 ms |
-| 2 | No response | - | - | - | Timeout |
-| 3 | 10.195.219.65 | 41 ms | 39 ms | 27 ms | 36 ms |
-| 4 | 10.185.98.53 | 32 ms | 47 ms | 29 ms | 36 ms |
-| 5 | 10.185.98.38 | 41 ms | 50 ms | 31 ms | 41 ms |
-| 6 | 10.21.251.94 | 25 ms | 39 ms | 43 ms | 36 ms |
-| 7 | 10.41.0.10 | 32 ms | 37 ms | 39 ms | 36 ms |
-| 8 | 85.132.90.121 | 44 ms | 39 ms | 40 ms | 41 ms |
-| 9 | No response | - | - | - | Timeout |
-| 10 | 72.14.195.224 | 82 ms | 80 ms | 77 ms | 80 ms |
-| 11 | 142.251.244.71 | 109 ms | 92 ms | 77 ms | 93 ms |
-| 12 | 172.253.65.43 | 89 ms | 97 ms | 79 ms | 88 ms |
-| 13 | 8.8.8.8 | 80 ms | 78 ms | 82 ms | 80 ms |
+| 1 | Local Gateway | 5 ms | 1 ms | 2 ms | 3 ms |
+| 2 | No Response | - | - | - | Timeout |
+| 3 | Private Network Hop 1 | 41 ms | 39 ms | 27 ms | 36 ms |
+| 4 | Private Network Hop 2 | 32 ms | 47 ms | 29 ms | 36 ms |
+| 5 | Private Network Hop 3 | 41 ms | 50 ms | 31 ms | 41 ms |
+| 6 | Private Network Hop 4 | 25 ms | 39 ms | 43 ms | 36 ms |
+| 7 | Private Network Hop 5 | 32 ms | 37 ms | 39 ms | 36 ms |
+| 8 | Public Network Hop 1 | 44 ms | 39 ms | 40 ms | 41 ms |
+| 9 | No Response | - | - | - | Timeout |
+| 10 | Public Network Hop 2 | 82 ms | 80 ms | 77 ms | 80 ms |
+| 11 | Public Network Hop 3 | 109 ms | 92 ms | 77 ms | 93 ms |
+| 12 | Public Network Hop 4 | 89 ms | 97 ms | 79 ms | 88 ms |
+| 13 | Destination (8.8.8.8) | 80 ms | 78 ms | 82 ms | 80 ms |
 
 ## Analysis
 
