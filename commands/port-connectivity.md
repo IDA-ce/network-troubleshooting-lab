@@ -1,3 +1,4 @@
+
 # TCP Port Connectivity and Service Testing
 
 ## Objective
@@ -29,8 +30,7 @@ Both tests returned `TcpTestSucceeded: True`.
 - Multiple local ports were found in the LISTENING state.
 - Several established TCP connections were identified.
 - Some listening ports were associated with Windows system processes.
-- Several ports were associated with Acer background applications.
-- Steam and OneDrive processes were also identified among the inspected processes.
+- Other ports were associated with third-party background applications.
 - Localhost connections were observed between processes on the same system.
 
 ## Process Identification
@@ -39,15 +39,9 @@ The `netstat -ano` command displayed process IDs (PIDs) associated with network 
 
 The `Get-Process` command was used to identify the corresponding process names.
 
-Examples of identified processes included:
+The inspected processes included Windows system components and third-party applications.
 
-- `svchost`
-- `steam`
-- `explorer`
-- `OneDrive.Sync.Service`
-- Acer background services
-
-The Windows System process (PID 4) was also identified as the owner of several listening ports.
+The Windows System process was also identified as the owner of several listening ports.
 
 ## Analysis
 
@@ -71,5 +65,6 @@ The `netstat` command provided information about local listening ports and estab
 - Windows PowerShell 5.1
 - Test-NetConnection
 - Netstat
+- Findstr
 - Get-Process
 - Tasklist
