@@ -8,48 +8,64 @@ Examine the network path between a Windows system and an external destination us
 
 `tracert -d 8.8.8.8`
 
+## Command Description
+
+- `tracert`: Displays the route taken by packets to reach a destination.
+- `-d`: Prevents hostname resolution for intermediate router IP addresses.
+- `8.8.8.8`: Destination IP address (Google Public DNS).
+
 ## Observations
 
 - The destination was successfully reached after 13 hops.
 - The first hop was the local default gateway.
 - Several intermediate hops used private IPv4 addresses.
-- Two intermediate hops did not respond within the timeout period.
+- Two intermediate hops (2 and 9) did not respond within the timeout period.
 - Subsequent hops continued responding after both timeouts.
-- The destination responded successfully with an average RTT of approximately 80 ms.
+- The final destination responded successfully.
+- The average round-trip time to the destination was approximately 80 ms.
 
 ## Test Results
 
-| Hop | IP Address | Average RTT |
-|---:|---|---:|
-| 1 | 10.133.101.60 | 3 ms |
-| 2 | No response | Timeout |
-| 3 | 10.195.219.65 | 36 ms |
-| 4 | 10.185.98.53 | 36 ms |
-| 5 | 10.185.98.38 | 41 ms |
-| 6 | 10.21.251.94 | 36 ms |
-| 7 | 10.41.0.10 | 37 ms |
-| 8 | 85.132.90.121 | 41 ms |
-| 9 | No response | Timeout |
-| 10 | 72.14.195.224 | 80 ms |
-| 11 | 142.251.244.71 | 93 ms |
-| 12 | 172.253.65.43 | 88 ms |
-| 13 | 8.8.8.8 | 80 ms |
+The following table summarizes the three RTT measurements recorded for each hop.
+
+Average values are rounded to the nearest whole millisecond.
+
+| Hop | IP Address | RTT 1 | RTT 2 | RTT 3 | Average RTT |
+|---:|---|---:|---:|---:|---:|
+| 1 | 10.133.101.60 | 5 ms | 1 ms | 2 ms | 3 ms |
+| 2 | No response | - | - | - | Timeout |
+| 3 | 10.195.219.65 | 41 ms | 39 ms | 27 ms | 36 ms |
+| 4 | 10.185.98.53 | 32 ms | 47 ms | 29 ms | 36 ms |
+| 5 | 10.185.98.38 | 41 ms | 50 ms | 31 ms | 41 ms |
+| 6 | 10.21.251.94 | 25 ms | 39 ms | 43 ms | 36 ms |
+| 7 | 10.41.0.10 | 32 ms | 37 ms | 39 ms | 36 ms |
+| 8 | 85.132.90.121 | 44 ms | 39 ms | 40 ms | 41 ms |
+| 9 | No response | - | - | - | Timeout |
+| 10 | 72.14.195.224 | 82 ms | 80 ms | 77 ms | 80 ms |
+| 11 | 142.251.244.71 | 109 ms | 92 ms | 77 ms | 93 ms |
+| 12 | 172.253.65.43 | 89 ms | 97 ms | 79 ms | 88 ms |
+| 13 | 8.8.8.8 | 80 ms | 78 ms | 82 ms | 80 ms |
 
 ## Analysis
 
 - The first hop represented the local default gateway.
 - Private IPv4 addresses appeared in several intermediate hops.
-- Two routers did not return traceroute responses.
+- The trace included two non-responsive intermediate hops.
 - Later hops responded successfully, indicating that the missing responses did not prevent the trace from reaching its destination.
-- The final destination was successfully reached.
+- The final destination, `8.8.8.8`, was successfully reached.
+- The destination had an average RTT of approximately 80 ms.
 
 A timeout at an intermediate hop does not necessarily indicate packet loss or a network failure. Routers may filter or limit ICMP responses while continuing to forward traffic.
 
+RTT values can also vary between hops due to network conditions, routing paths, and ICMP response handling. A higher RTT at an intermediate hop does not necessarily indicate a problem at that specific router.
+
 ## Conclusion
 
-The traceroute test successfully identified a 13-hop path to the destination.
+The traceroute test successfully identified a 13-hop network path to the destination.
 
-The results demonstrated how routers forward traffic across different network segments and how intermediate devices may handle ICMP responses differently.
+The results demonstrated how packets travel through multiple network segments and how intermediate routers may handle ICMP responses differently.
+
+The experiment also provided practical experience in examining hop addresses, round-trip times, and non-responsive network devices.
 
 ## Tools
 
