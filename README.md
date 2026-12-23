@@ -2,7 +2,7 @@
 
 **Practical networking experiments and troubleshooting exercises using Windows tools.**
 
-A hands-on project focused on exploring network configurations, understanding connectivity, and investigating common networking issues.
+A hands-on project focused on understanding network configurations, testing connectivity, and investigating common networking issues.
 
 ---
 
@@ -10,55 +10,55 @@ A hands-on project focused on exploring network configurations, understanding co
 
 This repository contains practical networking exercises performed on Windows 11 using Command Prompt and PowerShell.
 
-Each lab documents a specific networking concept through commands, observations, test results, and technical analysis.
+Each lab explores a specific networking concept through hands-on testing, command execution, observations, and technical analysis.
 
 ## Labs
 
 ### 01. Network Interface Configuration
 
-Exploring network adapters and examining IP addressing, subnet masks, default gateways, and DNS settings.
+Examining network adapters, IPv4 addressing, subnet masks, default gateways, and DNS configuration.
 
 [View Lab →](commands/ip-configuration.md)
 
 ### 02. Network Connectivity Testing
 
-Testing local and external network connectivity using ICMP and the `ping` command.
+Testing local and external connectivity using ICMP and the `ping` command.
 
 [View Lab →](commands/connectivity-test.md)
 
 ### 03. Gateway Connectivity Troubleshooting
 
-Investigating gateway and DNS connectivity issues and examining the impact of a VPN connection on local network communication.
+Investigating gateway communication, DNS timeouts, routing behavior, and the impact of a VPN connection on local network connectivity.
 
 [View Lab →](commands/gateway-troubleshooting.md)
 
 ### 04. DNS Lookup and Name Resolution
 
-Exploring DNS resolution, comparing DNS servers, and investigating the Windows DNS Client Cache.
+Exploring DNS resolution, comparing DNS servers, inspecting the Windows DNS Client Cache, and testing cache management.
 
 [View Lab →](commands/dns-lookup.md)
 
 ### 05. Traceroute and Network Path Analysis
 
-Examining network paths, router hops, and response times using the Windows `tracert` command.
+Examining network paths, router hops, response times, and intermediate routing behavior using `tracert`.
 
 [View Lab →](commands/traceroute-analysis.md)
 
 ### 06. TCP Port Connectivity and Service Testing
 
-Testing TCP connections, examining listening ports, and identifying processes associated with network activity.
+Testing TCP connections, examining listening ports and established connections, and identifying processes associated with network activity.
 
 [View Lab →](commands/port-connectivity.md)
 
 ---
 
-## Tools
+## Tools & Technologies
 
 **Operating System**
 - Windows 11
 
-**Command-Line Tools**
-- Command Prompt (CMD)
+**Command-Line Environments**
+- Windows Command Prompt
 - Windows PowerShell 5.1
 
 **Networking Utilities**
@@ -67,9 +67,17 @@ Testing TCP connections, examining listening ports, and identifying processes as
 - NSLookup
 - ARP
 - Route
+- Tracert
+- Netstat
 - Test-NetConnection
 - Get-NetAdapter
+- Get-NetIPConfiguration
+- Get-NetIPInterface
 - Get-NetRoute
+- Get-NetNeighbor
+- Get-DnsClientCache
+- Get-Process
+- Tasklist
 
 **Version Control**
 - Git
@@ -82,43 +90,39 @@ Testing TCP connections, examining listening ports, and identifying processes as
 - IPv4 Addressing
 - Subnet Masks
 - Network Interfaces
-- Default Gateways
+- DHCP Configuration
 - DNS Resolution
+- DNS Client Cache
+- Default Gateways
 - Routing Tables
 - ARP
 - ICMP
+- TCP Connectivity
+- Network Ports and Services
 - Network Troubleshooting
 
 ---
 
-## Project Structure
+## Repository Structure
 
-```text
-network-troubleshooting-lab/
-│
-├── commands/
-│   ├── ip-configuration.md
-│   ├── connectivity-test.md
-│   └── gateway-troubleshooting.md
-│
-├── screenshots/
-│
-├── README.md
-├── LICENSE
-└── .gitignore
-```
+- `commands/` — Contains six documented networking labs.
+- `README.md` — Project overview and documentation index.
+- `LICENSE` — MIT License.
 
 ---
 
 ## Project Status
 
-**In Progress**
+**Six practical labs completed.**
 
-More networking exercises and troubleshooting scenarios will be added as the project evolves.
+This repository documents hands-on networking experiments and troubleshooting scenarios performed in a Windows environment.
+
+Additional exercises may be added as the project develops.
 
 ---
 
 ## License
 
 This project is licensed under the MIT License.
-See [LICENSE](LICENSE) for details.
+
+See the [LICENSE](LICENSE) file for details.
