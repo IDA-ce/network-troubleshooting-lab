@@ -1,3 +1,4 @@
+
 # Gateway Connectivity Troubleshooting
 
 ## Objective
@@ -43,7 +44,7 @@ Note: Replace the placeholders with the appropriate gateway and DNS server addre
 
 - Both the Wi-Fi and VPN interfaces were active.
 - The VPN interface had a lower interface metric than the Wi-Fi interface.
-- The gateway MAC address was resolved through ARP.
+- The gateway MAC address was successfully resolved through ARP.
 - Gateway connectivity tests failed while the VPN was connected.
 - DNS queries to both local and public DNS servers timed out.
 
@@ -51,7 +52,7 @@ Note: Replace the placeholders with the appropriate gateway and DNS server addre
 
 The VPN connection was temporarily disconnected without changing the Wi-Fi configuration.
 
-The same connectivity tests were performed again.
+The same connectivity tests were performed again to compare the results.
 
 ## Results After Disconnecting the VPN
 
@@ -70,12 +71,13 @@ The gateway responded to all four ICMP echo requests.
 | Average Latency | 3 ms |
 | Packet Loss | 0% |
 
-Both DNS servers successfully resolved the requested domain name.
+Both local and public DNS servers successfully resolved the requested domain name.
 
 ## Analysis
 
 - The ARP table contained a valid gateway MAC address before disconnecting the VPN.
-- Gateway Ping and DNS requests failed while the VPN was active.
+- Gateway Ping requests returned `General failure` while the VPN was active.
+- DNS queries to the local and public DNS servers timed out during the initial tests.
 - After disconnecting the VPN, gateway communication and DNS resolution worked successfully.
 - The comparison suggests that the VPN connection was associated with the observed connectivity issues.
 
@@ -92,10 +94,12 @@ This exercise demonstrated the importance of examining network interfaces, routi
 ## Tools
 
 - Windows Command Prompt
-- Windows PowerShell
+- Windows PowerShell 5.1
 - Ping
 - ARP
 - NSLookup
 - Test-NetConnection
 - Get-NetRoute
 - Get-NetAdapter
+- Get-NetIPConfiguration
+- Get-NetNeighbor
