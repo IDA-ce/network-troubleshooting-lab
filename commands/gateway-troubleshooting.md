@@ -18,33 +18,26 @@ The following issues were observed:
 
 ### Network Configuration
 
-```cmd
-ipconfig /all
-route print -4
-arp -a
-```
+- `ipconfig /all`
+- `route print -4`
+- `arp -a`
 
 ### PowerShell Diagnostics
 
-```powershell
-Get-NetAdapter
-Get-NetIPConfiguration
-Get-NetIPInterface -AddressFamily IPv4
-Get-NetNeighbor -InterfaceAlias "Wi-Fi"
-Get-NetAdapterStatistics -Name "Wi-Fi"
-```
+- `Get-NetAdapter`
+- `Get-NetIPConfiguration`
+- `Get-NetIPInterface -AddressFamily IPv4`
+- `Get-NetNeighbor -InterfaceAlias "Wi-Fi"`
+- `Get-NetAdapterStatistics -Name "Wi-Fi"`
 
 ### Connectivity Tests
 
-```cmd
-ping 10.133.101.60
-```
+- `ping <default-gateway>`
+- `Test-NetConnection <default-gateway> -Port 53`
+- `nslookup google.com <local-dns-server>`
+- `nslookup google.com 8.8.8.8`
 
-```powershell
-Test-NetConnection 10.133.101.60 -Port 53
-nslookup google.com 10.133.101.60
-nslookup google.com 8.8.8.8
-```
+Note: Replace the placeholders with the appropriate gateway and DNS server addresses when reproducing the tests.
 
 ## Initial Observations
 
