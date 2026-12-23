@@ -62,22 +62,25 @@ Testing TCP connections, examining listening ports and established connections, 
 - Windows PowerShell 5.1
 
 **Networking Utilities**
-- IPConfig
-- Ping
-- NSLookup
-- ARP
-- Route
-- Tracert
-- Netstat
-- Test-NetConnection
-- Get-NetAdapter
-- Get-NetIPConfiguration
-- Get-NetIPInterface
-- Get-NetRoute
-- Get-NetNeighbor
-- Get-DnsClientCache
-- Get-Process
-- Tasklist
+
+- `ipconfig`
+- `ping`
+- `nslookup`
+- `arp`
+- `route`
+- `tracert`
+- `netstat`
+- `Test-NetConnection`
+- `Get-NetAdapter`
+- `Get-NetIPConfiguration`
+- `Get-NetIPInterface`
+- `Get-NetRoute`
+- `Get-NetNeighbor`
+- `Get-NetAdapterStatistics`
+- `Get-DnsClientCache`
+- `Get-Service`
+- `Get-Process`
+- `tasklist`
 
 **Version Control**
 - Git
