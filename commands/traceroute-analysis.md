@@ -1,3 +1,4 @@
+
 # Traceroute and Network Path Analysis
 
 ## Objective
@@ -23,7 +24,7 @@ Examine the network path between a Windows system and an external destination us
 - Subsequent hops continued responding after both timeouts.
 - The final destination responded successfully.
 - The average round-trip time to the destination was approximately 80 ms.
-- Intermediate router addresses have been anonymized to protect network information.
+- Intermediate router IP addresses have been anonymized to protect network information.
 
 ## Test Results
 
@@ -70,5 +71,5 @@ The experiment also provided practical experience in examining hop addresses, ro
 
 ## Tools
 
-- Windows PowerShell
+- Windows PowerShell 5.1
 - Tracert
