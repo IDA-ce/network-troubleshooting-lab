@@ -4,6 +4,12 @@
 
 Test TCP connectivity to remote services and examine listening ports and established connections on a Windows system.
 
+## Expected vs Actual
+
+**Expected:** TCP tests to ports 80 and 443 on `example.com` would succeed, and `netstat` would show a mix of listening ports and established connections owned by different processes.
+
+**Actual:** Both tests returned `TcpTestSucceeded: True`. Locally, multiple ports were in the LISTENING state and several connections were ESTABLISHED, owned by both Windows system processes and third-party background applications, including localhost connections between processes on the same system.
+
 ## Commands Used
 
 - `Test-NetConnection example.com -Port 80`
@@ -52,6 +58,14 @@ The Windows System process was also identified as the owner of several listening
 - Process IDs can help identify which applications own network connections.
 
 A listening port does not automatically mean that it is accessible from the internet. Firewall rules and network configuration also determine accessibility.
+
+## What I Learned
+
+Connectivity has layers: reaching a host is not the same as reaching a specific service port on it, and `Test-NetConnection -Port` tests that directly. Locally, `netstat -ano` combined with `Get-Process` connects every listening port and active session back to the process that owns it. A listening port also does not automatically mean it is reachable from the internet — firewall rules decide that.
+
+## Next Question
+
+How does a closed port respond compared with a port blocked by a firewall, and how can the two cases be told apart?
 
 ## Conclusion
 

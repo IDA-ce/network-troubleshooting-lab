@@ -5,6 +5,12 @@
 
 Examine the network path between a Windows system and an external destination using the `tracert` command.
 
+## Expected vs Actual
+
+**Expected:** The trace would show each router hop between the local gateway and 8.8.8.8, with round-trip times gradually increasing along the path.
+
+**Actual:** The destination was reached in 13 hops with an average RTT of about 80 ms, but two intermediate hops (2 and 9) did not respond at all, and RTT did not increase smoothly — one intermediate hop averaged 93 ms, higher than the destination itself. Several early hops also used private IPv4 addresses.
+
 ## Command Used
 
 `tracert -d 8.8.8.8`
@@ -60,6 +66,14 @@ Average values are rounded to the nearest whole millisecond.
 A timeout at an intermediate hop does not necessarily indicate packet loss or a network failure. Routers may filter or limit ICMP responses while continuing to forward traffic.
 
 RTT values can also vary between hops due to network conditions, routing paths, and ICMP response handling. A higher RTT at an intermediate hop does not necessarily indicate a problem at that specific router.
+
+## What I Learned
+
+A timeout at an intermediate hop does not mean the path is broken: routers may filter or rate-limit ICMP responses while still forwarding traffic, which is why later hops kept responding. RTT at a single hop is also not a reliable sign of a problem at that router.
+
+## Next Question
+
+How does the path to a different destination compare, and where do the private-address hops end and the public path begin?
 
 ## Conclusion
 

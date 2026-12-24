@@ -5,6 +5,12 @@
 
 Investigate connectivity issues between a Windows system and its default gateway and determine whether a VPN connection affects local network communication.
 
+## Expected vs Actual
+
+**Expected:** The default gateway would respond to ping requests, since it is on the local network, and DNS lookups would succeed through both the local and public DNS servers.
+
+**Actual:** While the VPN was connected, gateway pings returned `General failure` and DNS queries to both servers timed out — even though the gateway MAC address was present in the ARP table. After disconnecting the VPN, the same tests succeeded immediately, with an average gateway latency of 3 ms and 0% packet loss.
+
 ## Initial Problem
 
 The system was unable to communicate with its default gateway while a VPN connection was active.
@@ -82,6 +88,14 @@ Both local and public DNS servers successfully resolved the requested domain nam
 - The comparison suggests that the VPN connection was associated with the observed connectivity issues.
 
 The exact VPN feature or routing mechanism responsible for the issue was not independently identified.
+
+## What I Learned
+
+A VPN connection can affect local network communication, not just internet traffic, because it adds its own interface and routes with its own interface metric. Comparing the same tests with and without the VPN — changing only one variable — was what isolated the cause. A valid ARP entry also does not guarantee that traffic will actually flow.
+
+## Next Question
+
+Which exact VPN feature or routing mechanism caused the failure, and how do the routing table and interface metrics look before and after disconnecting?
 
 ## Conclusion
 
