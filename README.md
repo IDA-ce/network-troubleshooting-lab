@@ -138,7 +138,7 @@ flowchart TD
 
 ## Repository Structure
 
-- `commands/` — Contains six documented networking labs.
+- `commands/` — Six documented networking labs, plus `_template.md`, the template for new labs.
 - `README.md` — Project overview and documentation index.
 - `LICENSE` — MIT License.
 
@@ -150,7 +150,7 @@ flowchart TD
 
 This repository documents hands-on networking experiments and troubleshooting scenarios performed in a Windows environment.
 
-Additional exercises may be added as the project develops.
+Labs 07–11 are planned and tracked in the [roadmap issue](https://github.com/IDA-ce/network-troubleshooting-lab/issues/1).
 
 ---
 
