@@ -52,6 +52,36 @@ Testing TCP connections, examining listening ports and established connections, 
 
 ---
 
+## Skills Demonstrated
+
+| Skill | Lab |
+|---|---|
+| IPv4 addressing, DHCP, and subnet masks | [01. Network Interface Configuration](commands/ip-configuration.md) |
+| ICMP connectivity testing | [02. Network Connectivity Testing](commands/connectivity-test.md) |
+| Gateway, ARP, routing, and VPN impact | [03. Gateway Connectivity Troubleshooting](commands/gateway-troubleshooting.md) |
+| DNS resolution and caching | [04. DNS Lookup and Name Resolution](commands/dns-lookup.md) |
+| Path analysis with traceroute | [05. Traceroute and Network Path Analysis](commands/traceroute-analysis.md) |
+| TCP ports and process identification | [06. TCP Port Connectivity and Service Testing](commands/port-connectivity.md) |
+
+## Troubleshooting Flow
+
+When a connection fails, I start locally and move outward: first the TCP/IP stack, then the default gateway, then external IP connectivity, then DNS, and finally the service port itself.
+
+```mermaid
+flowchart TD
+    A["No internet connection"] --> B{"ping 127.0.0.1 works?"}
+    B -- No --> C["Check TCP/IP stack and network adapter"]
+    B -- Yes --> D{"ping default gateway works?"}
+    D -- No --> E["Check Wi-Fi, ARP, routing table and VPN"]
+    D -- Yes --> F{"ping 8.8.8.8 works?"}
+    F -- No --> G["Check gateway routing and ISP connection"]
+    F -- Yes --> H{"ping google.com works?"}
+    H -- No --> I["DNS problem: test nslookup and flush DNS cache"]
+    H -- Yes --> J["Test the service port with Test-NetConnection"]
+```
+
+---
+
 ## Tools & Technologies
 
 **Operating System**
