@@ -150,7 +150,7 @@ flowchart TD
 
 This repository documents hands-on networking experiments and troubleshooting scenarios performed in a Windows environment.
 
-Labs 07–11 are planned and tracked in the [roadmap issue](https://github.com/IDA-ce/network-troubleshooting-lab/issues/1).
+Labs 07–11 are planned and tracked in the [roadmap issue](https://github.com/IDA-ce/network-troubleshooting-lab/issues/4).
 
 ---
 
